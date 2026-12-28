@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Romanian Whist</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <main class="setup">
+    <h1>Romanian <span>Whist</span></h1>
+
+    <section id="saved-section" hidden>
+      <h2 class="section-title">Saved games</h2>
+      <ul class="saved" id="saved"></ul>
+    </section>
+
+    <form id="setup-form" autocomplete="off">
+      <h2 class="section-title">New game</h2>
+      <p class="muted">Enter 3 to 6 names in the order you sit, going clockwise around the table.</p>
+      <ol class="seats" id="seats"></ol>
+      <label class="field">First dealer
+        <select id="first-dealer"></select>
+      </label>
+      <button class="btn btn-primary btn-lg" id="start">Start game</button>
+    </form>
+
+    <section class="tv-info" id="tv-info"></section>
+  </main>
+  <div class="toast" id="toast" role="alert"></div>
+  <script type="module" src="/static/js/setup.js"></script>
+</body>
+</html>
