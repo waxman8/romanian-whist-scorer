@@ -1,6 +1,8 @@
 # Romanian Whist Scorer
 
-A local scoring app for the card game Romanian Whist, built with Python and FastAPI. You enter bids and tricks on a laptop, and a TV on the same Wi-Fi shows the live game. The rules follow https://www.pagat.com/exact/romwhist.html.
+A local scoring app for the card game Romanian Whist, built with Python and FastAPI. The rules follow https://www.pagat.com/exact/romwhist.html.
+
+It provides a scoring page which can be accessed on one device, for example a laptop or tablet on the table where the game is played and if you have one show the scoreboard on a separate TV / Tablet that everyone can see. 
 
 ## Run it
 
@@ -9,25 +11,30 @@ pip install -r requirements-dev.txt      # first time only
   WHIST_HOST=0.0.0.0 python -m app
 ```
 
-- **Laptop:** open http://127.0.0.1:8001.
-- **TV:** open the TV address that the app prints when it starts, for example `http://192.168.1.20:8001/tv`. The laptop pages show the same address.
+The app runs on one computer. Every other device needs only a web browser and a connection to the same network.
 
-Plain `python -m app` also works, but then only the laptop can open the app. With `WHIST_HOST=0.0.0.0`, any device on your network can open it.
+| Page | On the computer that runs the app | On any other device |
+|---|---|---|
+| Scoring | http://127.0.0.1:8001 | `http://<computer-address>:8001` |
+| Scoreboard | http://127.0.0.1:8001/tv | `http://<computer-address>:8001/tv` |
+
+The app prints the full scoreboard address when it starts, for example `http://192.168.1.20:8001/tv`. Leave out `/tv` to get the scoring page.
+
+Plain `python -m app` also works, but then only the computer that runs the app can open the pages. With `WHIST_HOST=0.0.0.0`, any device on your network can open them.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `WHIST_HOST` | `127.0.0.1` | Set to `0.0.0.0` so that the TV can connect. |
+| `WHIST_HOST` | `127.0.0.1` | Set to `0.0.0.0` so that other devices can connect. |
 | `WHIST_PORT` | `8001` | The port to serve on. |
 
 Run the tests with `python -m pytest -q`.
 
-### Firestick
+### Scoreboard screen
 
-1. Connect the Firestick to the same Wi-Fi network as the laptop.
-2. Open the TV address in the browser. Press the select button on the page for full screen.
-3. The Fire TV screensaver can cover the page when the remote is not used. Turn it off in the Fire TV display settings while you play.
-
-If the TV cannot connect, check that the macOS firewall allows incoming connections for Python.
+- The scoreboard updates by itself after every entry. You can open it on several screens at once.
+- Click, tap or press select on the page for full screen, if the browser supports it.
+- Turn off the screensaver or automatic screen lock on that device while you play.
+- If a device cannot connect, check that it is on the same network and that the computer's firewall allows incoming connections for Python.
 
 ## Playing
 
@@ -38,6 +45,8 @@ If the TV cannot connect, check that the macOS firewall allows incoming connecti
 
 **Undo** steps back one entry at a time, as far as the start of the game.
 
+Everything can be done by touch or mouse. With a keyboard, you can also use these keys:
+
 | Key | Action |
 |---|---|
 | `0`–`8` | Enter a bid, or the tricks of the highlighted player |
@@ -46,9 +55,9 @@ If the TV cannot connect, check that the macOS firewall allows incoming connecti
 
 ## Pause and resume
 
-There is no database. Each game is saved in the laptop's browser after every entry. To resume, open the start page and click **Resume**. You can close the browser or stop the app in between.
+There is no database. Each game is saved in the browser of the scoring device after every entry. To resume, open the start page and click **Resume**. You can close the browser or stop the app in between.
 
-Use the same browser and the same address each time, because `127.0.0.1`, `localhost` and the network address each keep their own saved games. Clearing the browser's site data deletes the games.
+Use the same device, browser and address each time. A game started on one device cannot be resumed on another, and `127.0.0.1`, `localhost` and the network address each keep their own saved games. Clearing the browser's site data deletes the games.
 
 ## Rules implemented
 
@@ -66,7 +75,7 @@ The variations on the rules page are not included. To add one, subclass `RuleSet
 app/
   __main__.py        python -m app starts uvicorn
   main.py            FastAPI app factory, serves the pages
-  config.py          settings and the TV address
+  config.py          settings and the scoreboard address
   api/               routes and request models
   core/errors.py     domain errors
   core/table.py      the latest state, sent to every connected screen
