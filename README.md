@@ -5,10 +5,8 @@ A local scoring app for the card game Romanian Whist, built with Python and Fast
 ## Run it
 
 ```bash
-vpython                                  # activates ~/python/virt
-cd ~/python/romanian-whist-scorer
 pip install -r requirements-dev.txt      # first time only
-WHIST_HOST=0.0.0.0 python -m app
+  WHIST_HOST=0.0.0.0 python -m app
 ```
 
 - **Laptop:** open http://127.0.0.1:8001.
